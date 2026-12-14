@@ -1,0 +1,21 @@
+
+flowchart LR
+    J([Joueur])
+
+    subgraph Systeme["Moteur de jeu"]
+        A([Démarrer une partie])
+        B([Afficher l'état du jeu])
+        C([Saisir un coup])
+        D([Vérifier la validité du coup])
+        E([Changer de joueur])
+        F([Évaluer le résultat])
+        G([Terminer la partie])
+    end
+
+    J --- A
+    J --- B
+    J --- C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
