@@ -1,0 +1,64 @@
+
+classDiagram
+    class MoteurJeu {
+        -Jeu jeu
+        -Joueur joueur1
+        -Joueur joueur2
+        -Scanner scanner
+        -int joueurCourant
+        +jouer()
+        -getJoueurCourant() Joueur
+        -changerJoueur()
+    }
+
+    class Jeu {
+        <<interface>>
+        +afficherEtat()
+        +afficherApercu(String, Joueur)
+        +estCoupValide(String, Joueur) boolean
+        +jouerCoup(String, Joueur)
+        +evaluerResultat() Resultat
+    }
+
+    class Joueur {
+        -String nom
+        +Joueur(String)
+        +getNom() String
+    }
+
+    class Resultat {
+        <<enumeration>>
+        EN_COURS
+        VICTOIRE
+        MATCH_NUL
+    }
+
+    class TicTacToe {
+        -char[][] grille
+        -boolean[][] alignementGagnant
+        -Joueur joueur1
+        -Joueur joueur2
+        +afficherEtat()
+        +afficherApercu(String, Joueur)
+        +estCoupValide(String, Joueur) boolean
+        +jouerCoup(String, Joueur)
+        +evaluerResultat() Resultat
+    }
+
+    class PuissanceQuatre {
+        -char[][] grille
+        -boolean[][] alignementGagnant
+        -Joueur joueur1
+        -Joueur joueur2
+        +afficherEtat()
+        +afficherApercu(String, Joueur)
+        +estCoupValide(String, Joueur) boolean
+        +jouerCoup(String, Joueur)
+        +evaluerResultat() Resultat
+    }
+
+    MoteurJeu --> Jeu : utilise
+    MoteurJeu --> Joueur : gère 2 joueurs
+    MoteurJeu --> Resultat
+    Jeu <|.. TicTacToe : implémente
+    Jeu <|.. PuissanceQuatre : implémente
